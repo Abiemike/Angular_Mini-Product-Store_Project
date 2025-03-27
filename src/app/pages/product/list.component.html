@@ -1,0 +1,20 @@
+<div class="product-list">
+    <div *ngFor="let product of products" class="product-card" [class.selected]="product.selected">
+      <input type="checkbox" 
+             [checked]="product.selected" 
+             (change)="toggleSelection(product)">
+      
+      <h3>{{ product.name }}</h3>
+      <p>{{ product.description }}</p>
+      <p>Price: {{ product.price | currency }}</p>
+      
+      <div class="quantity-selector">
+        <label>Quantity:</label>
+        <input type="number" 
+               (ngModel)="quantities[product.id]" 
+               min="1">
+      </div>
+    </div>
+  
+    <button (click)="addSelectedToCart()">Add Selected to Cart</button>
+  </div>

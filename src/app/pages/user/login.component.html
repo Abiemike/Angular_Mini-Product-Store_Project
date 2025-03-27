@@ -1,0 +1,50 @@
+<h3 class="text-center">Please Login to Show New Products</h3>
+<form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="pass">
+  <!-- Email Field -->
+  <div class="text-dark">
+   <h3> <label for="email" class>User Name or Email:</label></h3>
+  <h3>  <input 
+      type="email" 
+      id="email" 
+      formControlName="email" 
+      class="pass"
+    /></h3>
+    <div *ngIf="loginForm.get('email')?.invalid && loginForm.get('email')?.touched">
+      <div *ngIf="loginForm.get('email')?.errors?.['required']">
+        Email is required.
+      </div>
+      <div *ngIf="loginForm.get('email')?.errors?.['email']">
+        Please enter a valid email.
+      </div>
+    </div>
+  </div>
+
+  <!-- Password Field -->
+  <div>
+    <label for="password">Password:</label>
+    <input 
+      type="password" 
+      id="password" 
+      formControlName="password" 
+      class="pass" 
+    />
+    <div *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+      <div *ngIf="loginForm.get('password')?.errors?.['required']">
+        Password is required.
+      </div>
+      <div *ngIf="loginForm.get('password')?.errors?.['minlength']">
+        Password must be at least 6 characters.
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Button -->
+  <button 
+    type="submit" 
+    class="btn btn-primary" 
+    id="submit"
+    [disabled]="loginForm.invalid"
+  >
+    Login
+  </button>
+</form>
