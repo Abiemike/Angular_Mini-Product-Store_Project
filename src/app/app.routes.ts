@@ -1,38 +1,16 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './pages/home.component';
-import { ProductComponent } from './pages/product/product.component';
-import { CartComponent } from './pages/cart.component';
-import { DashboardComponent } from './pages/dashboard.component';
-import { NotFoundComponent } from './pages/not-found.component';
-import { authGuard } from './services/auth.guard'; // You'll need to create this guard
-import { LoginComponent } from './pages/user/login.component';
-import { ProductDetailsComponent } from './pages/product/product-details.component';
-import { ProductListComponent } from './pages/product/product-list.component';
-import { ProductcartListComponent } from './components/productcart-list.component';
-import { ContactComponent } from './pages/contact/contact.component';
+import { AdminPage } from './pages/adminPage';
+import { CartPage } from './pages/cartPage';
+import { HomeComponent } from './pages/homeComponent';
+import { LoginPage } from './pages/loginPage';
+import { ProductDetailPage } from './pages/productDetail';
+import { adminGuard } from './services/authGuard';
 
 export const routes: Routes = [
-  { path: '', pathMatch: 'full', component: HomeComponent },
-  {
-    path: 'login',
-    component: LoginComponent,
-  },
-  {
-    path: 'user',
-    component: LoginComponent,
-    title: 'login ',
-  },
-
-  { path: 'product/product-list', component: ProductListComponent },
-  { path: 'product/details/:id', component: ProductDetailsComponent },
-  {
-    path: 'product',
-    component: ProductComponent,
-  },
-  { path: 'login', component: LoginComponent },
-  { path: 'cart', component: ProductcartListComponent },
-  { path: 'productcart-list', component: ProductcartListComponent },
-  { path: 'dashboard', component: DashboardComponent },
-  { path: 'contact', component: ContactComponent },
-  { path: '**', component: NotFoundComponent },
+  { path: '', component: HomeComponent, title: 'Shop | Natan Mini Market' },
+  { path: 'products/:id', component: ProductDetailPage, title: 'Product details | Natan Mini Market' },
+  { path: 'cart', component: CartPage, title: 'Your bag | Natan Mini Market' },
+  { path: 'login', component: LoginPage, title: 'Sign in | Natan Mini Market' },
+  { path: 'admin', component: AdminPage, canActivate: [adminGuard], title: 'Store admin | Natan Mini Market' },
+  { path: '**', redirectTo: '' }
 ];
