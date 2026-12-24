@@ -14,7 +14,7 @@ import { CartService } from './cartServices';
       <span> ({{ cart.itemCount() }})</span>
     }</h1></div></div>
     @if (orderComplete()) {
-      <div class="order-complete"><span>✳</span><div><strong>That was a lovely choice.</strong><p>Your demo order has been placed. No payment was collected.</p></div><button (click)="orderComplete.set(false)" aria-label="Dismiss">×</button></div>
+      <div class="order-complete"><span>✳</span><div><strong>That was a lovely choice.</strong><p>Your demo order selected {{ completedPaymentMethod() }}. No payment was collected.</p></div><button (click)="orderComplete.set(false)" aria-label="Dismiss">×</button></div>
     }
     @if (cart.items().length) {
       <div class="cart-layout">
@@ -40,8 +40,19 @@ import { CartService } from './cartServices';
             <p class="shipping-note">You're {{ (75 - cart.subtotal()) | currency:'USD' }} away from complimentary shipping.</p>
           }
           <div class="summary-total"><strong>Total</strong><strong>{{ total() | currency:'USD' }}</strong></div>
+          <fieldset class="payment-methods">
+            <legend>Payment method</legend>
+            <div class="payment-options">
+              @for (method of paymentMethods; track method.id) {
+                <label class="payment-option" [class.selected]="selectedPaymentMethod() === method.id">
+                  <input type="radio" name="paymentMethod" [value]="method.id" [checked]="selectedPaymentMethod() === method.id" (change)="selectedPaymentMethod.set(method.id)">
+                  <span><strong>{{ method.name }}</strong><small>{{ method.description }}</small></span>
+                </label>
+              }
+            </div>
+          </fieldset>
           <button type="button" class="checkout-button" (click)="checkout()">Place demo order <span>→</span></button>
-          <p class="secure-note">This demo checkout does not collect payment details.</p>
+          <p class="secure-note">Demo only: no payment details are collected or processed.</p>
           <a routerLink="/" class="continue-link">Continue finding good things</a>
         </aside>
       </div>
@@ -58,7 +69,9 @@ import { CartService } from './cartServices';
     .cart-row { display: grid; grid-template-columns: 1fr 95px 105px 75px; align-items: center; gap: 12px; padding: 17px 0; border-bottom: 1px solid #eeeeea; color: #48554a; font-size: 12px; }
     .cart-product { display: flex; align-items: center; gap: 14px; min-width: 0; }.cart-product img { width: 76px; height: 88px; object-fit: cover; background: #f0efe9; }.cart-product p { margin: 0 0 6px; color: #94968e; text-transform: uppercase; letter-spacing: .1em; font-size: 9px; }.cart-product a { color: #334639; font: 15px Georgia,serif; text-decoration: none; }.remove-link { display: block; margin-top: 8px; border: 0; padding: 0; background: none; color: #a17367; text-decoration: underline; font: inherit; font-size: 10px; cursor: pointer; }
     .quantity-control { display: inline-flex; align-items: center; justify-content: space-between; width: 88px; border: 1px solid #e4e6df; }.quantity-control button { width: 26px; height: 29px; border: 0; color: #536553; background: transparent; cursor: pointer; }.quantity-control span { font-size: 11px; }.line-total { color: #344539; font-size: 11px; }.mobile-label { display: none; }
-    .order-summary { padding: 23px; border: 1px solid #e9e9e2; background: #fbfbf8; }.order-summary .eyebrow { margin: 0 0 9px; }.order-summary h2 { margin: 0 0 22px; color: #293d31; font: 400 24px Georgia,serif; }.summary-line, .summary-total { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; color: #72796f; font-size: 11px; }.summary-total { margin-top: 6px; border-top: 1px solid #e1e3dc; color: #334538; font-size: 13px; }.shipping-note { color: #8a7960; font-size: 10px; line-height: 1.6; }.checkout-button { display: flex; width: 100%; justify-content: space-between; padding: 15px; border: 0; background: #253b30; color: white; font: inherit; font-size: 11px; cursor: pointer; }.checkout-button:hover { background: #45634e; }.secure-note { color: #96988f; text-align: center; font-size: 9px; line-height: 1.5; }.continue-link { display: block; margin-top: 16px; color: #607560; text-align: center; font-size: 10px; }
+    .order-summary { padding: 23px; border: 1px solid #e9e9e2; background: #fbfbf8; }.order-summary .eyebrow { margin: 0 0 9px; }.order-summary h2 { margin: 0 0 22px; color: #293d31; font: 400 24px Georgia,serif; }.summary-line, .summary-total { display: flex; justify-content: space-between; gap: 10px; padding: 12px 0; color: #72796f; font-size: 11px; }.summary-total { margin-top: 6px; border-top: 1px solid #e1e3dc; color: #334538; font-size: 13px; }.shipping-note { color: #8a7960; font-size: 10px; line-height: 1.6; }
+    .payment-methods { margin: 14px 0; padding: 0; border: 0; }.payment-methods legend { margin-bottom: 8px; color: #59665a; font-size: 11px; font-weight: 600; }.payment-options { display: grid; gap: 6px; }.payment-option { display: flex; align-items: flex-start; gap: 9px; padding: 8px 9px; border: 1px solid #e4e6df; background: #fff; cursor: pointer; }.payment-option.selected { border-color: #81947c; background: #f3f6f1; }.payment-option input { margin: 2px 0 0; accent-color: #253b30; }.payment-option span { display: grid; gap: 3px; }.payment-option strong { color: #3e4d40; font-size: 10px; font-weight: 600; }.payment-option small { color: #858b82; font-size: 9px; line-height: 1.4; }
+    .checkout-button { display: flex; width: 100%; justify-content: space-between; padding: 15px; border: 0; background: #253b30; color: white; font: inherit; font-size: 11px; cursor: pointer; }.checkout-button:hover { background: #45634e; }.secure-note { color: #96988f; text-align: center; font-size: 9px; line-height: 1.5; }.continue-link { display: block; margin-top: 16px; color: #607560; text-align: center; font-size: 10px; }
     .empty-cart { padding: 85px 15px; text-align: center; }.empty-bag { display: grid; place-items: center; width: 55px; height: 55px; margin: auto; border-radius: 50%; background: #f0f2ec; color: #607a62; font-size: 30px; }.empty-cart h2 { margin: 18px 0 9px; color: #2d4033; font: 400 27px Georgia,serif; }.empty-cart p { color: #898c83; font-size: 12px; margin-bottom: 22px; }
     .button { display: inline-flex; padding: 13px 18px; text-decoration: none; font-size: 11px; }.button-dark { color: white; background: #253b30; }
     .order-complete { display: flex; gap: 15px; align-items: center; margin: 20px 0; padding: 16px; border: 1px solid #dfe8df; background: #f2f7f1; color: #35523b; }.order-complete>span { font-size: 22px; }.order-complete strong { font: 17px Georgia,serif; }.order-complete p { margin: 5px 0 0; font-size: 11px; }.order-complete button { margin-left: auto; border: 0; background: none; color: #55725a; font-size: 20px; cursor: pointer; }
@@ -71,9 +84,23 @@ export class CartPage {
   readonly shipping = computed(() => this.cart.subtotal() >= 75 || this.cart.subtotal() === 0 ? 0 : 6);
   readonly total = computed(() => this.cart.subtotal() + this.shipping());
   readonly orderComplete = signal(false);
+  readonly paymentMethods = [
+    { id: 'card', name: 'Credit or debit card', description: 'Visa, Mastercard, and other cards' },
+    { id: 'paypal', name: 'PayPal', description: 'Pay with your PayPal account' },
+    { id: 'apple-pay', name: 'Apple Pay', description: 'On supported Apple devices' },
+    { id: 'google-pay', name: 'Google Pay', description: 'On supported devices and browsers' },
+    { id: 'mobile-money', name: 'Mobile money', description: 'Use a supported mobile money service' },
+    { id: 'bank-transfer', name: 'Bank transfer', description: 'Pay from your bank account' },
+    { id: 'cash-on-delivery', name: 'Cash on delivery', description: 'Pay when your order arrives' }
+  ];
+  readonly selectedPaymentMethod = signal('card');
+  readonly completedPaymentMethod = signal('');
 
   checkout(): void {
     if (!this.cart.items().length) return;
+    this.completedPaymentMethod.set(
+      this.paymentMethods.find(method => method.id === this.selectedPaymentMethod())?.name ?? 'the selected method'
+    );
     this.cart.clear();
     this.orderComplete.set(true);
   }
